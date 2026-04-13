@@ -1,0 +1,104 @@
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="user-select: none;">
+        <h3>HABITACIONES</h3>
+        <div class="d-flex gap-2">
+            <div class="input-group input-group-sm" style="width: 160px;">
+                <select class="form-control" [(ngModel)]="filtroTipo.tipo" (ngModelChange)="filtrarTipos()">
+
+                    <option value="">Todos los tipos</option>
+
+                    @for (e of tipos; track e) {
+                        <option [value]="e">{{ e }}</option>
+                    }
+
+                </select>
+            </div>
+            <div class="input-group input-group-sm" style="width: 160px;">                
+                <select class="form-control" [(ngModel)]="filtro.disponibles" (ngModelChange)="filtrarHabitaciones()">
+                    <option value="">Todos los status</option>
+                    @for (e of estados; track e) {
+                        <option [value]="e">{{ e }}</option>
+                    }
+                </select>
+            </div>
+            <input type="number" class="form-control form-control-sm" placeholder="ID" [(ngModel)]="idBusqueda"
+                style="width: 90px;">
+            <button class="btn btn-outline-primary" (click)="buscar()">Buscar</button>            
+            <button class="btn btn-success" (click)="guardar()"> GUARDAR HABITACION </button>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body" style="user-select: none;">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th (click)="ordenarHabitaciones('idHabitacion')">
+                            ID
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='idHabitacion' && sortDirection==='asc', 'bi-caret-down-fill':
+                             sortColumn==='idHabitacion' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('numHabitacion')">
+                            NUM. HABITACION
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='numHabitacion' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='numHabitacion' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('precio')">
+                            PRECIO
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='precio' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='precio' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('capacidad')">
+                            CAPACIDAD
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='capacidad' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='capacidad' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('piso')">
+                            PISO
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='piso' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='piso' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('tipo')">
+                            TIPO
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='tipo' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='tipo' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('status')">
+                            STATUS
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='status' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='status' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarHabitaciones('descripcion')">
+                            DESCRIPCION
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='descripcion' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='descripcion' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(habitacion of habitaciones; track habitacion.idHabitacion){
+                        <tr>
+                            <td> {{habitacion.idHabitacion}} </td>
+                            <td> {{habitacion.numHabitacion}} </td>
+                            <td> {{habitacion.precio | currency: 'MXN':'symbol':'1.2-2'}} </td>
+                            <td> {{habitacion.capacidad}} </td>
+                            <td> {{habitacion.piso}} </td>
+                            <td> {{habitacion.tipo}} </td>
+                            <td> {{habitacion.status}} </td>
+                            <td> {{habitacion.descripcion}} </td>
+                            <td>                                
+                                <button class="btn btn-danger btn-sm" (click)="eliminar(habitacion.idHabitacion)">
+                                    <!--<i class="bi bi-trash"></i>-->
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }@empty{
+                        <td class="text-center" colspan="5"> No hay habitaciones registrados. </td>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

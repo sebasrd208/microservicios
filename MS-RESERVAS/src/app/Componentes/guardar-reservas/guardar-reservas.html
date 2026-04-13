@@ -1,0 +1,29 @@
+<div class="container d-flex justify-content-center align-items-center mt-3">
+    <div class="card shadow p-4" style="width:400px; user-select: none;">
+        <h3 class="text-center mb-4">REGISTRO DE RESERVAS</h3>
+
+        <form (ngSubmit)="registrar()">
+            <div class="mb-3">
+                <label class="form-label">ID DEL HUESPED:</label>
+                <input type="number" class="form-control" [(ngModel)]="reserva.idHuesped" name="idHuesped" required>
+            </div>
+
+            <!-- Habitaciones fijas -->
+            @for(hab of reserva.habitaciones; track hab.idHabitacion) {
+            <div class="mb-3">
+                <label class="form-label">ID DE HABITACIÓN:</label>
+                <input type="number" class="form-control" [(ngModel)]="hab.idHabitacion"
+                    [name]="'idHabitacion' + hab.idHabitacion" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">NOCHES:</label>
+                <input type="number" class="form-control" [(ngModel)]="hab.noches" [name]="'noches' + hab.idHabitacion"
+                    required>
+            </div>
+            }
+
+            <button type="submit" class="btn btn-outline-dark w-100 mb-3">Registrar</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="container d-flex justify-content-center align-items-center mt-3">
+    <div class="card shadow p-4" style="width:400px; user-select: none;">
+        <h3 class="text-center mb-4"> REGISTRO DE HABITACIONES </h3>
+
+        <form (ngSubmit)="registrar()">
+            <div class="mb-3">
+                <label class="form-label">Numero de la habitación: </label>
+                <input type="number" class="form-control" [(ngModel)]="habitacion.numHabitacion" name="numHabitacion">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio: </label>
+                <input type="number" class="form-control" [(ngModel)]="habitacion.precio" name="precio">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Capacidad: </label>
+                <input type="number" class="form-control" [(ngModel)]="habitacion.capacidad" name="capacidad">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Piso: </label>
+                <input type="number" class="form-control" [(ngModel)]="habitacion.piso" name="piso">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo de habitación: </label>
+                <select name="identificacion" class="form-select" [(ngModel)]="habitacion.tipo" required>
+                    <option value="DOBLE"> DOBLE </option>
+                    <option value="SIMPLE"> SIMPLE </option>
+                    <option value="SUITE"> SUITE </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Estado de la habitación: </label>
+                <select name="estatus" class="form-select" [(ngModel)]="habitacion.status" required>
+                    <option value="DISPONIBLE"> DISPONIBLE </option>
+                    <option value="MANTENIMIENTO"> MANTENIMIENTO </option>
+                    <option value="OCUPADA"> OCUPADA </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción: </label>
+                <input type="text" class="form-control" [(ngModel)]="habitacion.descripcion" name="descripcion">
+            </div>
+            
+            <button class="btn btn-outline-dark w-100 mb-3"> Registrar </button>
+        </form>
+    </div>
+</div>

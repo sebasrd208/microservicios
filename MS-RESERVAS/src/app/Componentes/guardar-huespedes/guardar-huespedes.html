@@ -1,0 +1,40 @@
+<div class="container d-flex justify-content-center align-items-center mt-3">
+    <div class="card shadow p-4" style="width:400px; user-select: none;">
+        <h3 class="text-center mb-4"> REGISTRO DE HUESPEDES </h3>
+
+        <form (ngSubmit)="registrar()">
+            <div class="mb-3">
+                <label class="form-label">Nombre: </label>
+                <input type="text" class="form-control" [(ngModel)]="huesped.nombre" name="nombre">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo: </label>
+                <input type="text" class="form-control" [(ngModel)]="huesped.email" name="email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Telefono: </label>
+                <input type="number" class="form-control" [(ngModel)]="huesped.telefono" name="telefono">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo de identificación: </label>
+                <select name="identificacion" class="form-select" [(ngModel)]="huesped.identificacion" required>
+                    <option value="INE"> INE </option>
+                    <option value="PASAPORTE"> PASAPORTE </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Estado: </label>
+                <select name="estatus" class="form-select" [(ngModel)]="huesped.estatus" required>
+                    <option value="ACTIVO"> ACTIVO </option>
+                    <option value="INACTIVO"> INACTIVO </option>
+                </select>
+            </div>
+            
+            <button class="btn btn-outline-dark w-100 mb-3"> Registrar </button>
+        </form>        
+    </div>
+</div>

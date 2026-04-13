@@ -1,0 +1,125 @@
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="user-select: none;">
+        <h3>RESERVAS</h3>
+        <div class="d-flex gap-2">
+            <button class="btn btn-success" (click)="guardar()"> GUARDAR RESERVA </button>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body" style="user-select: none;">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th (click)="ordenarReservas('id')">
+                            ID
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='id' && sortDirection==='asc', 'bi-caret-down-fill':
+                             sortColumn==='id' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarReservas('idHuesped')">
+                            ID DEL HUESPED
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='idHuesped' && sortDirection==='asc', 'bi-caret-down-fill':
+                             sortColumn==='idHuesped' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarReservas('total')">
+                            TOTAL
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='total' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='total' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarReservas('estatus')">
+                            STATUS
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='estatus' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='estatus' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarReservas('fecha')">
+                            FECHA
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='fecha' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='fecha' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarReservas('idHabitacion')">
+                            ID DE LA HABITACION
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn === 'idHabitacion' && sortDirection === 'asc',
+                                'bi-caret-down-fill': sortColumn === 'idHabitacion' && sortDirection === 'desc'}">
+                            </i>
+                        </th>
+                        <th (click)="ordenarReservas('noches')">
+                            NOCHES
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn === 'noches' && sortDirection === 'asc',
+                                'bi-caret-down-fill': sortColumn === 'noches' && sortDirection === 'desc'}">
+                            </i>
+                        </th>
+                        <th (click)="ordenarReservas('precioUnitario')">
+                            PRECIO POR NOCHE
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn === 'precioUnitario' && sortDirection === 'asc',
+                                'bi-caret-down-fill': sortColumn === 'precioUnitario' && sortDirection === 'desc'}">
+                            </i>
+                        </th>
+                        <th>ACCIONES</th>
+                        <th>CONFIRMAR</th>
+                        <th>USAR</th>
+                        <th>CANCELAR</th>
+                        <th>DESOCUPAR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(reserva of reservas; track reserva.id){
+                    <tr>
+                        <td> {{reserva.id}} </td>
+                        <td> {{reserva.idHuesped}} </td>
+                        <td> {{reserva.total | currency: 'MXN':'symbol':'1.2-2'}} </td>
+                        <td> {{reserva.estatus}} </td>
+                        <td>{{ reserva.fecha | date:'dd/MM/yyyy hh:mm a' }}</td>
+                        <td>
+                            @for(detalle of reserva.detalles; track detalle.idHabitacion){
+                            <div>{{ detalle.idHabitacion }}</div>
+                            }
+                        </td>
+                        <td>
+                            @for(detalle of reserva.detalles; track detalle.noches){
+                            <div>{{ detalle.noches }}</div>
+                            }
+                        </td>
+                        <td>
+                            @for(detalle of reserva.detalles; track detalle.precioUnitario){
+                            <div>{{ detalle.precioUnitario | currency: 'MXN':'symbol':'1.2-2'}}</div>
+                            }
+                        </td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="eliminar(reserva.id)">
+                                <!--<i class="bi bi-trash"></i>-->
+                                Eliminar
+                            </button>
+                        </td>                    
+                        <td>
+                            <button class="btn btn-warning btn-sm" (click)="confirmar(reserva.id)"
+                                [disabled]="reserva.estatus === 'CONFIRMADA' || reserva.estatus === 'CANCELADA' || reserva.estatus === 'EN_CURSO'">
+                                Confirmar
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" (click)="usar(reserva.id)"
+                                [disabled]="reserva.estatus === 'CANCELADA' || reserva.estatus === 'EN_CURSO' || reserva.estatus === 'PENDIENTE'">
+                                Utilizar
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="cancelar(reserva.id)"
+                                [disabled]="reserva.estatus === 'CANCELADA' || reserva.estatus === 'EN_CURSO'">
+                                Cancelar
+                            </button>
+                        </td>   
+                        <td>
+                            <button class="btn btn-primary btn-sm" (click)="desocupar(reserva.id)"
+                                [disabled]="reserva.estatus === 'CANCELADA' || reserva.estatus === 'PENDIENTE'">
+                                Desocupar
+                            </button>
+                        </td>
+                    </tr>
+                    }@empty{
+                    <td class="text-center" colspan="5"> No hay reservas registrados. </td>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
